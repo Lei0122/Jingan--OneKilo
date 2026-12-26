@@ -1,0 +1,110 @@
+/* Keep KES layout, permission menus and Element controls intact. */
+:root, html.dark, body {
+  --ja-paper:#f8f6ed;
+  --ja-blue:#193ea5;
+  --ja-orange:#ff5424;
+  --ja-ink:#131f39;
+  --ja-rule:#b8bfd0;
+  --ja-serif:Georgia,"Songti SC",SimSun,serif;
+  --el-color-primary:var(--ja-blue) !important;
+  --el-color-primary-light-3:#4061bc !important;
+  --el-color-primary-light-5:#8296ce !important;
+  --el-color-primary-light-7:#bac6e4 !important;
+  --el-color-primary-light-8:#d6deef !important;
+  --el-color-primary-light-9:#e9edf7 !important;
+  --el-color-primary-dark-2:#102c7b !important;
+  --el-bg-color:var(--ja-paper) !important;
+  --el-bg-color-page:var(--ja-paper) !important;
+  --el-bg-color-overlay:#fffdf6 !important;
+  --el-fill-color-blank:#fffdf6 !important;
+  --el-fill-color-light:#efeee6 !important;
+  --el-text-color-primary:var(--ja-ink) !important;
+  --el-text-color-regular:#293956 !important;
+  --el-text-color-secondary:#52617b !important;
+  --el-border-color:var(--ja-rule) !important;
+  --el-border-color-light:#cdd0d7 !important;
+  --el-border-color-lighter:#dddeda !important;
+  --el-border-radius-base:2px !important;
+  --el-border-radius-small:1px !important;
+  --next-bg-topBarColor:var(--ja-blue) !important;
+  --next-bg-columnsMenuBar:var(--ja-paper) !important;
+  --next-bg-columnsMenuBarColor:var(--ja-blue) !important;
+}
+body .layout-container {
+  font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ja-ink);
+  background:var(--ja-paper) !important;
+  :is(.layout-container-view,.layout-aside,.layout-main,.layout-main-scroll,.layout-header,.layout-navbars-container,.layout-navbars-breadcrumb-index,.layout-navbars-tagsview,.layout-padding-view,.layout-parent) {
+    background:var(--ja-paper) !important;
+    box-shadow:none !important;
+    border-radius:0 !important;
+  }
+  .layout-aside {border-right:1px solid var(--ja-blue) !important}
+  :is(.layout-logo,.layout-logo-size) {
+    background:var(--ja-paper) !important;
+    color:var(--ja-blue) !important;
+    border-bottom:3px double var(--ja-blue);
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    white-space:nowrap;overflow:hidden;
+    img{display:none}
+    &::before{
+      content:"";display:block;width:29px;height:29px;flex:0 0 29px;
+      background:radial-gradient(circle at 66% 32%,var(--ja-orange) 0 3px,transparent 3.5px),
+        linear-gradient(var(--ja-blue),var(--ja-blue)) center/1px 100% no-repeat,
+        linear-gradient(var(--ja-blue),var(--ja-blue)) center/100% 1px no-repeat,
+        repeating-radial-gradient(circle,transparent 0 5px,var(--ja-blue) 5.5px 6.4px);
+      border-radius:50%;
+    }
+  }
+  .layout-logo span{font:700 16px var(--ja-serif)!important;color:var(--ja-blue)!important;margin:0!important;text-overflow:ellipsis;overflow:hidden}
+  .layout-navbars-breadcrumb-index{border-bottom:1px solid var(--ja-rule)}
+  :is(.layout-navbars-breadcrumb,.layout-navbars-breadcrumb-user,.layout-navbars-breadcrumb-user-link,.el-breadcrumb__inner,.layout-navbars-breadcrumb-icon){
+    color:var(--ja-blue)!important;
+  }
+  .el-breadcrumb__separator{color:var(--ja-orange)}
+  .layout-navbars-tagsview{border-bottom:1px solid var(--ja-blue)}
+  .layout-navbars-tagsview-ul .layout-navbars-tagsview-ul-li {
+    background:transparent!important;color:var(--ja-blue)!important;
+    box-shadow:none!important;border:0!important;border-radius:0!important;
+    border-right:1px solid var(--ja-rule)!important;
+    &:hover{background:#ebece7!important}
+    &.is-active{background:var(--ja-blue)!important;color:var(--ja-paper)!important;box-shadow:inset 0 -3px var(--ja-orange)!important}
+    span,.el-icon{color:inherit!important}
+  }
+}
+body :is(.layout-aside,.layout-header,.el-menu--popup-container,.layout-columns-aside) {
+  .el-menu {
+    --el-menu-bg-color:var(--ja-paper)!important;
+    --el-menu-text-color:var(--ja-ink)!important;
+    --el-menu-active-color:var(--ja-blue)!important;
+    --el-menu-hover-bg-color:#e7e9ed!important;
+    background:var(--ja-paper)!important;border-right:0!important;
+  }
+  :is(.el-menu-item,.el-sub-menu__title){
+    background:transparent!important;color:var(--ja-ink)!important;
+    font-size:14px;letter-spacing:.025em;border-radius:0!important;
+    .el-icon,span{color:inherit!important}
+    &:hover{color:var(--ja-blue)!important;background:#e7e9ed!important}
+  }
+  .el-sub-menu.is-active>.el-sub-menu__title{color:var(--ja-blue)!important;font-weight:700}
+  .el-menu-item.is-active{
+    color:var(--ja-paper)!important;background:var(--ja-blue)!important;
+    box-shadow:inset 4px 0 var(--ja-orange)!important;font-weight:700;
+  }
+}
+body :is(.el-dialog,.el-message-box,.el-drawer,.el-card,.el-dropdown-menu,.el-select-dropdown,.el-popper.is-light){
+  background:var(--ja-paper);color:var(--ja-ink);border-radius:2px;
+}
+body :is(.el-dialog,.el-message-box,.el-drawer){border-top:3px solid var(--ja-blue)}
+body :is(.el-dialog__title,.el-message-box__title,.el-drawer__title,.el-card__header){
+  font-family:var(--ja-serif);font-weight:700;color:var(--ja-blue);
+}
+body .el-table{--el-table-header-bg-color:#efeee6;--el-table-header-text-color:var(--ja-blue);--el-table-row-hover-bg-color:#eef0f5}
+body :is(.el-tabs__item.is-active,.el-dropdown-menu__item:hover){color:var(--ja-blue)}
+body .el-tabs__active-bar{background-color:var(--ja-orange)}
+body :is(.el-button,.el-input__wrapper,.el-select__wrapper,.el-textarea__inner){border-radius:2px}
+body :is(button,a,.el-menu-item,.el-sub-menu__title):focus-visible{outline:2px solid var(--ja-orange);outline-offset:-2px}
+body .layout-container .layout-aside :is(.el-menu-item,.el-sub-menu__title){border-radius:11px!important;margin:4px 6px}
+body .layout-container .layout-navbars-tagsview-ul .layout-navbars-tagsview-ul-li{border-radius:10px!important;border-right:0!important}
+body :is(.el-dialog,.el-card,.el-message-box,.el-dropdown-menu,.el-popper.is-light){border-radius:16px}
+body :is(.el-button,.el-input__wrapper,.el-select__wrapper,.el-textarea__inner){border-radius:10px!important}

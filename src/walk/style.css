@@ -1,0 +1,101 @@
+.strata {
+  --paper:#faf9f4; --ink:#192d2b; --accent:#c3421b; --line:#cbd3ca;
+  --blocks:#dadfd6; --road:#fff; --park:#aad0a7; --ground:#eaece5;
+  color:var(--ink); background:var(--paper); padding:clamp(14px,3vw,46px);
+  font:15px/1.55 "Microsoft YaHei",sans-serif; min-height:80vh;
+}
+.strata.night {
+  --paper:#151c22; --ink:#edf1e6; --accent:#c6fa68; --line:#414e54;
+  --blocks:#303c44; --road:#53636a; --park:#284e43; --ground:#222e34;
+  color-scheme:dark;
+}
+.strata * {box-sizing:border-box}
+.strata header,.strata nav,.strata .filters,.strata article,.strata .bars {
+  display:flex; align-items:center; flex-wrap:wrap; gap:10px
+}
+.strata header b {font:bold 36px Arial; letter-spacing:-2px}
+.strata header span,.strata [role=status],.strata .title:hover {color:var(--accent)}
+.strata header strong {margin-right:auto}
+.strata nav {margin:20px 0 12px; border-bottom:1px solid var(--line)}
+.strata button,.strata input,.strata select,.strata textarea {
+  color:inherit; background:var(--paper); border:1px solid var(--line); border-radius:7px;
+  padding:8px 13px; font:inherit; max-width:100%; cursor:pointer
+}
+.strata button:hover {border-color:var(--accent)}
+.strata button.primary,.strata .walkmap button {background:var(--accent);color:var(--paper);border-color:var(--accent)}
+.strata nav button {border:none;border-radius:0;border-bottom:3px solid transparent}
+.strata nav button.active {border-color:var(--accent);color:var(--accent);font-weight:700}
+.strata .filters {margin:16px 0}
+.strata .split {display:grid; grid-template-columns:minmax(0,1.15fr) minmax(330px,1fr);gap:28px;margin-top:20px}
+.strata .walkmap {position:relative;aspect-ratio:1;background:var(--ground);border-radius:12px;max-width:760px;margin:auto}
+.strata svg {width:100%;display:block}
+.strata svg text {fill:currentColor;font-size:25px}
+.strata .walkmap button {position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;font-weight:bold;padding:0;box-shadow:0 0 0 3px var(--paper)}
+.strata .walkmap button:hover {transform:translate(-50%,-50%) scale(1.18)}
+.strata .walkmap small {position:absolute;bottom:8px;left:8px;background:var(--paper);padding:4px}
+.strata .scroll {max-height:68vh;overflow:auto}
+.strata article {justify-content:space-between;border-top:1px solid var(--line);padding:15px 4px}
+.strata article span,.strata small {font-size:13px;opacity:.85}
+.strata h3,.strata h2 {margin:10px 0}
+.strata .title {padding:0;border:none;text-align:left}
+.strata section button {margin:3px}
+.strata .bars {margin-top:14px;font-size:13px}
+.strata meter {width:48px}
+.strata .editor {max-width:620px;margin:auto}
+.strata label {display:block;margin:14px 0}
+.strata label input,.strata label textarea,.strata label select {display:block;width:100%;margin-top:4px;cursor:text}
+.strata .editor .walkmap {max-width:370px;margin-bottom:20px;cursor:crosshair}
+.strata textarea {min-height:100px}
+@media(max-width:880px){.strata .split{grid-template-columns:1fr}.strata .scroll{max-height:none}.strata nav{gap:0}.strata nav button{padding:8px}}
+/* Jing'an Press */
+.strata:not(.night){--ink:#193778;--paper:#f8f7ed;--line:#a8aab0;--accent:#d94e1f;--ground:#eeede5;--blocks:#dcdcd4;--park:#c4d4b8}
+.strata{padding:0 3%;font-size:14px;min-height:100vh}
+.strata header{padding:14px 0;border-bottom:4px double var(--ink)}
+.strata header b,.strata h2,.strata h3{font-family:SimSun,serif;letter-spacing:0}
+.strata header strong,.strata em{font:bold italic 21px Georgia}
+.strata nav{margin:0;border:0;gap:0}
+.strata button,.strata input,.strata select,.strata textarea{border-radius:0;padding:6px 10px}
+.strata button.primary,.strata .active,.strata nav button.active{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+.strata .filters{margin:10px 0}
+.strata .filters input:first-child{margin-right:auto}
+.strata .atlas{--size:clamp(410px,64vh,850px);grid-template-columns:minmax(0,2fr) minmax(365px,1fr);border-block:1px solid;gap:0;margin:0}
+.strata .frame{height:var(--size);position:relative;overflow:hidden;isolation:isolate}
+.strata .plane,.strata aside,.strata .zoom,.strata .callout{position:absolute}
+.strata .plane .walkmap,.strata .plane svg{width:100%;height:100%;max-width:none;border-radius:0}
+.strata .frame aside,.strata .zoom,.strata .callout{background:var(--paper);border:1px solid;padding:6px 10px;z-index:3;font-size:12px}
+.strata aside{top:14px;left:14px}
+.strata .legend{top:auto;bottom:14px}
+.strata .legend i{display:inline-block;width:75px;height:9px;background:linear-gradient(90deg,#ffdb69,#eb4416)}
+.strata .zoom{right:14px;bottom:14px;padding:0;display:grid;text-align:center}
+.strata .callout{left:50%;bottom:13%;transform:translateX(-50%);box-shadow:4px 4px var(--ink)}
+.strata .plane small{display:none}
+.strata .plane button{background:#193778;border:1px solid white;color:white;font:12px Georgia;width:20px;height:20px;box-shadow:0 0 0 1px #193778}
+.strata .plane button:before{content:'';position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:var(--heat);height:var(--heat);pointer-events:none;background:radial-gradient(#ed5822 1.4px,transparent 1.7px) 0 0/5px 5px;mask-image:radial-gradient(transparent 9px,#000 12px,transparent 71%)}
+.strata .plane button span{position:absolute;bottom:27px;left:50%;transform:translateX(-50%);background:#193778;padding:3px 6px;white-space:nowrap}
+.strata .plane button.hot,.strata .plane button.hot span{background:#d94e1f;z-index:2}
+.strata .atlas section{padding:0 15px;border-left:1px solid;max-height:var(--size);display:flex;flex-direction:column}
+.strata .atlas h2 small{float:right;font:12px/32px sans-serif}
+.strata .story{display:grid;grid-template-columns:48px 1fr auto;gap:8px;padding:12px 0}
+.strata .story h3,.strata .story button,.strata .story p{margin:0}
+.strata .story small{font-size:12px}
+.strata .story div:nth-child(3){display:grid;justify-items:end;gap:3px}
+.strata .story div:nth-child(3) button{padding:1px 8px;font-size:12px}
+.strata .story{--art:repeating-linear-gradient(125deg,transparent 0 5px,#ffecd5 5px 8px),linear-gradient(40deg,#20367e 48%,#f3612d 48%)}
+.strata .story:nth-child(3n+2){--art:radial-gradient(circle at 60% 70%,#142654 12%,transparent 12%),repeating-radial-gradient(circle at 60% 70%,#fb9240 0 3px,#182c6a 3px 5px)}
+.strata .story:nth-child(3n){--art:linear-gradient(35deg,#172a69 34%,transparent 34%),linear-gradient(-30deg,#3349a0 50%,#ff6d35 50%)}
+.strata .story .cover,.strata .poster{background:var(--art);height:46px}
+.strata .poster,.strata .story p{grid-column:1/-1}
+.strata .poster{height:154px;display:flex;align-items:end;padding:12px;color:white}
+.strata .poster em{font-size:28px;background:#172a69;padding:4px}
+.strata .timeline{display:flex;align-items:center;gap:20px;padding:12px 0;border-bottom:3px double}
+.strata .scale{display:flex;flex:1;align-items:end;position:relative;padding-bottom:20px}
+.strata .scale button{flex:1;border:0;padding:0;font:13px Georgia}
+.strata .scale i{display:block;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 4px);opacity:.65}
+.strata .scale input{position:absolute;bottom:0;left:0;width:100%;margin:0;padding:0;accent-color:var(--accent)}
+.strata footer{font-size:12px;padding:8px 0}
+.strata footer button{border:0}
+.strata .plane svg text{font-size:19px;opacity:.75}
+.strata .plane svg circle{display:none}
+.strata .story p{font-size:13px}
+.strata .plane button:before{background:radial-gradient(circle,#ea4f16 5%,#f98a42 43%,#ffd361 65%);mask-image:radial-gradient(transparent 9px,#000 12px,transparent 71%),radial-gradient(#000 1.5px,transparent 1.7px);mask-size:100% 100%,5px 5px;mask-composite:intersect}
+@media(max-width:880px){.strata .atlas{grid-template-columns:1fr;--size:clamp(310px,74vw,500px)}.strata .atlas section{border:0;padding:0}.strata .timeline{gap:5px;flex-wrap:wrap}.strata .scale{min-width:75%}.strata header b{font-size:25px}.strata header strong{font-size:16px}.strata nav button{padding:5px}.strata .plane button span{font-size:10px}.strata .filters{gap:4px}.strata .story{grid-template-columns:40px 1fr auto}}
